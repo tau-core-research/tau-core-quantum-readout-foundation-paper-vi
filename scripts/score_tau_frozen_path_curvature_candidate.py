@@ -37,10 +37,11 @@ def fit(target: np.ndarray, action: np.ndarray, candidate: np.ndarray | None = N
         columns.append(candidate)
     design = np.column_stack(columns)
     beta = np.linalg.lstsq(design, target, rcond=None)[0]
-    residual = target - design @ beta
+    residual = target - np.sum(design * beta[None, :], axis=1)
+    assert np.all(np.isfinite(residual))
     centered = target - np.mean(target)
-    total = float(centered @ centered)
-    r2 = 0.0 if total <= 1e-30 else float(1.0 - (residual @ residual) / total)
+    total = float(np.sum(centered * centered))
+    r2 = 0.0 if total <= 1e-30 else float(1.0 - float(np.sum(residual * residual)) / total)
     result = {"r2": r2}
     if candidate is not None:
         result["candidate_coefficient"] = float(beta[-1])

@@ -2,8 +2,10 @@
 """Verify the exact CHDF quotient body-work form used by Paper VI."""
 
 import json
+import warnings
 from pathlib import Path
 
+warnings.filterwarnings("ignore", message="bitcount function is deprecated", category=DeprecationWarning)
 import sympy as sp
 
 

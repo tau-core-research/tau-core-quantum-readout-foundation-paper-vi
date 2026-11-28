@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import warnings
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+warnings.filterwarnings("ignore", message=".*encountered in matmul", category=RuntimeWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "public_optical_path_integral"

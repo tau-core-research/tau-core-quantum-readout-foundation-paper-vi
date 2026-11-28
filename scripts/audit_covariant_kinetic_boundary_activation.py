@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import warnings
 from pathlib import Path
 
+warnings.filterwarnings("ignore", message="bitcount function is deprecated", category=DeprecationWarning)
 import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[1]

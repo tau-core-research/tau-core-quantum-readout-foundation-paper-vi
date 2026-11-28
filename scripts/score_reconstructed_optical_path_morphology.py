@@ -155,10 +155,11 @@ def descriptors(positions: np.ndarray, increments: np.ndarray) -> tuple[np.ndarr
 
 def fit_r2(design: np.ndarray, target: np.ndarray) -> float:
     beta = np.linalg.lstsq(design, target, rcond=None)[0]
-    residual = target - design @ beta
+    residual = target - np.sum(design * beta[None, :], axis=1)
+    assert np.all(np.isfinite(residual))
     total = target - np.mean(target)
-    denominator = float(total @ total)
-    return 0.0 if denominator == 0 else float(1.0 - (residual @ residual) / denominator)
+    denominator = float(np.sum(total * total))
+    return 0.0 if denominator == 0 else float(1.0 - float(np.sum(residual * residual)) / denominator)
 
 
 def score_target(target: np.ndarray, descriptor_matrix: np.ndarray) -> dict[str, float]:
